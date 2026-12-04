@@ -87,10 +87,6 @@
     "opt_text_pos_hint": "Where title and artist (and the album) stand beside the cover: at the top, in the middle or at the bottom, lined up with the cover's edges.",
     "tp_middle": "Middle",
     "tp_top": "Top",
-    "tp_bottom": "Bottom",
-    "opt_background": "Background",
-    "opt_background_hint": "Use the normal Tessera card surface or leave the tile transparent.",
-    "bg_card": "Tessera card",
-    "bg_transparent": "Transparent"
+    "tp_bottom": "Bottom"
   }
 }

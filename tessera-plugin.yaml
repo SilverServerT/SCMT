@@ -1,6 +1,6 @@
 # Manifest for SCMT (Simple Customizable Media Tile): an info tile and a button tile for a media_player entity.
 id: scmt
-version: 1.0.1
+version: 1.0.2
 api: "0.12"
 icon: music
 maintainer: Schumey
@@ -128,14 +128,6 @@ tiles:
           - { value: "playback", label: bt_playback }
           - { value: "volume", label: bt_volume }
           - { value: "both", label: bt_both }
-      - id: background
-        kind: choice
-        default: card
-        label: opt_background
-        hint: opt_background_hint
-        choices:
-          - { value: "card", label: bg_card }
-          - { value: "transparent", label: bg_transparent }
   - id: media_button
     name: button_tile_name
     icon: music
@@ -155,11 +147,3 @@ tiles:
           - { value: "next", label: act_next }
           - { value: "volume_up", label: act_volume_up }
           - { value: "volume_down", label: act_volume_down }
-      - id: background
-        kind: choice
-        default: card
-        label: opt_background
-        hint: opt_background_hint
-        choices:
-          - { value: "card", label: bg_card }
-          - { value: "transparent", label: bg_transparent }

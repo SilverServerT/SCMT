@@ -82,13 +82,6 @@ class NowPlayingTile : public tessera::Tile {
     width_ = c.width;
     height_ = c.height;
     entity_ = c.entity;
-    const std::string background = (const char *) (c.options["background"] | "card");
-    if (background == "card") {
-      surface_ = ui::block(c.parent, theme::CARD);
-      lv_obj_set_size(surface_, width_, height_);
-      lv_obj_set_pos(surface_, 0, 0);
-      lv_obj_remove_flag(surface_, LV_OBJ_FLAG_CLICKABLE);
-    }
     const std::string timeline = (const char *) (c.options["timeline"] | "bar");
     show_bar_ = timeline == "bar" || timeline == "both";
     show_time_ = timeline == "time" || timeline == "both";
@@ -640,7 +633,6 @@ class NowPlayingTile : public tessera::Tile {
   }
 
   void on_theme() override {
-    if (surface_ != nullptr) ui::set_fill(surface_, tessera::Tone::NORMAL, theme::CARD);
     ui::set_color(title_lbl_, paused_ ? theme::MUTED : theme::INK);
     ui::set_color(artist_lbl_, theme::INK_SOFT);
     if (album_lbl_ != nullptr) ui::set_color(album_lbl_, theme::MUTED);
@@ -763,7 +755,6 @@ class NowPlayingTile : public tessera::Tile {
   }
 
   const Scmt *plugin_;
-  lv_obj_t *surface_{nullptr};
   lv_obj_t *cover_{nullptr};
   lv_obj_t *title_lbl_{nullptr};
   lv_obj_t *artist_lbl_{nullptr};
@@ -838,13 +829,6 @@ class MediaButtonTile : public tessera::Tile {
     width_ = c.width;
     height_ = c.height;
     entity_ = c.entity;
-    const std::string background = (const char *) (c.options["background"] | "card");
-    if (background == "card") {
-      surface_ = ui::block(c.parent, theme::CARD);
-      lv_obj_set_size(surface_, width_, height_);
-      lv_obj_set_pos(surface_, 0, 0);
-      lv_obj_remove_flag(surface_, LV_OBJ_FLAG_CLICKABLE);
-    }
     action_ = (const char *) (c.options["action"] | "play_pause");
 
     label_ = ui::label(c.parent, Font::TITLE, theme::INK);
@@ -865,10 +849,7 @@ class MediaButtonTile : public tessera::Tile {
     lv_obj_set_pos(label_, 0, (height_ - ui::line_height(f)) / 2);
   }
 
-  void on_theme() override {
-    if (surface_ != nullptr) ui::set_fill(surface_, tessera::Tone::NORMAL, theme::CARD);
-    ui::set_color(label_, theme::INK);
-  }
+  void on_theme() override { ui::set_color(label_, theme::INK); }
 
   void on_tap() override {
     Btn b = PLAY_PAUSE;
