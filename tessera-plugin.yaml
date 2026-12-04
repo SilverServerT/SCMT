@@ -1,6 +1,6 @@
 # Manifest for SCMT (Simple Customizable Media Tile): an info tile and a button tile for a media_player entity.
 id: scmt
-version: 1.0.0
+version: 1.0.1
 api: "0.12"
 icon: music
 maintainer: Schumey
@@ -23,13 +23,11 @@ permissions:
     - media_player.media_seek
     - media_player.volume_mute
     - media_player.volume_set
-inputs:
-  - { id: bpm, kind: entity, domains: [sensor], scope: screen, label: input_bpm, hint: input_bpm_hint }
 tiles:
   - id: now_playing
     name: tile_name
     icon: music
-    sizes: { min: 1x1, max: 4x4 }
+    sizes: { min: 1x1, max: 8x8 }
     memory: 4700
     domains: [media_player]
     attributes: [media_title, media_artist, media_duration, media_position, media_position_updated_at, entity_picture, volume_level, is_volume_muted, media_album_name]
@@ -130,6 +128,14 @@ tiles:
           - { value: "playback", label: bt_playback }
           - { value: "volume", label: bt_volume }
           - { value: "both", label: bt_both }
+      - id: background
+        kind: choice
+        default: card
+        label: opt_background
+        hint: opt_background_hint
+        choices:
+          - { value: "card", label: bg_card }
+          - { value: "transparent", label: bg_transparent }
   - id: media_button
     name: button_tile_name
     icon: music
@@ -149,3 +155,11 @@ tiles:
           - { value: "next", label: act_next }
           - { value: "volume_up", label: act_volume_up }
           - { value: "volume_down", label: act_volume_down }
+      - id: background
+        kind: choice
+        default: card
+        label: opt_background
+        hint: opt_background_hint
+        choices:
+          - { value: "card", label: bg_card }
+          - { value: "transparent", label: bg_transparent }
